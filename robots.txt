@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdoshepl-apps.github.io/sitemap.xml

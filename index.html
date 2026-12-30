@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Home من AbdoShepl | تنزيل</title>
+<meta name="description" content="تنزيل Android Home من AbdoShepl (عبده شبل): برنامج يشغّل تطبيقات Android على Windows في مكان واحد.">
+<link rel="canonical" href="https://abdoshepl-apps.github.io/">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Android Home من AbdoShepl">
+<meta property="og:description" content="تطبيقات Android على Windows في مكان واحد.">
+<meta property="og:image" content="https://abdoshepl-apps.github.io/logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#0d0e11;color:#f6f3ec;font:17px/1.7 "Segoe UI",Tahoma,sans-serif;text-align:center}
+main{max-width:460px;width:100%}img{width:104px;height:104px}h1{margin:18px 0 4px;font-size:34px;line-height:1.2}p{margin:0;color:#b3aea2}
+a.go{display:block;margin:32px 0 12px;padding:16px;border-radius:16px;background:#e6c07b;color:#1a150b;font-size:19px;font-weight:600;text-decoration:none}a.go:hover{background:#f0cf90}a.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+small{color:#a9a69e;font-size:15px}ol{margin:32px 0;padding:0 22px 0 0;text-align:start;color:#d5d0c4}li{margin:8px 0}footer a{color:#a9a69e;font-size:15px}
+</style>
+</head>
+<body><main>
+<img src="logo.png" alt="">
+<h1>Android Home</h1>
+<p>تطبيقات Android على Windows، من AbdoShepl</p>
+<a class="go" id="go" href="https://github.com/AbdoShepl-apps/android-home-updates">تنزيل</a>
+<small id="v">Windows 11</small>
+<ol><li>شغّل الملف بعد تنزيله.</li><li>اضغط «تثبيت» ووافق على رسالة Windows.</li><li>أعد تشغيل الحاسوب إن طُلب منك ذلك.</li></ol>
+<footer><a href="https://github.com/AbdoShepl-apps/android-home-updates">الصفحة على GitHub والتراخيص</a></footer>
+</main>
+<script>
+const R='https://raw.githubusercontent.com/AbdoShepl-apps/android-home-updates/main/';
+fetch(R+'latest.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m=t.match(/^AH1\|(\d+\.\d+)\.\d+\.\d+\|([\w.\-]+\.exe)\|/m);if(!m)return;document.getElementById('go').href=R+m[2];document.getElementById('v').textContent='الإصدار '+m[1]+' · Windows 11'}).catch(()=>{});
+</script>
+</body></html>
