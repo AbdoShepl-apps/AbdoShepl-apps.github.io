@@ -1,21 +1,51 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0e11"><title>تحميلات Android Home</title><link rel="icon" href="../logo.png">
-<style>*{box-sizing:border-box;margin:0}body{background:#0d0e11;color:#f6f3ec;font:18px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:32px 20px 56px}main{max-width:520px;margin:auto}h1{font-size:24px}.n{font-size:88px;line-height:1.15;font-weight:700;color:#e6c07b;margin-top:20px}.new{color:#8fd6a0;font-weight:600;min-height:29px}h2{font-size:19px;margin:32px 0 8px}li{display:grid;grid-template-columns:104px 1fr 40px;gap:12px;align-items:center;padding:7px 0;list-style:none}ul{padding:0}i{display:block;height:10px;border-radius:5px;background:#e6c07b;min-width:3px}i.z{background:#33353c}li b{text-align:end}p,small{color:#c4bfb3}small{display:block;margin-top:24px;font-size:15px}</style></head>
-<body><main><h1>تحميلات Android Home</h1><div class="n" id="t">…</div><p id="s">جارٍ التحديث</p><p class="new" id="w" role="status"></p><h2>آخر 14 يومًا</h2><ul id="l"></ul>
-<small>يُحسب كل ضغط على زر التنزيل في الموقع، مرة واحدة لكل زيارة، ابتداءً من 31 ديسمبر 2026. لا يشمل التحديثات من داخل البرنامج ولا التنزيل من صفحة GitHub مباشرة. تتحدّث الصفحة تلقائيًا كل دقيقة.</small></main>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0e11"><title>إحصائيات Android Home</title><link rel="icon" href="../logo.png">
+<style>*{box-sizing:border-box;margin:0}body{background:#0d0e11;color:#f6f3ec;font:18px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:32px 20px 56px}main{max-width:540px;margin:auto}h1{font-size:24px}.n{font-size:88px;line-height:1.15;font-weight:700;color:#e6c07b;margin-top:14px}.sub{color:#c4bfb3;margin-bottom:6px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.card{background:#16181d;border:1px solid #23252b;border-radius:14px;padding:16px}.card .big{font-size:34px;font-weight:700;color:#e6c07b;line-height:1.2}.card span{color:#c4bfb3;font-size:15px}h2{font-size:19px;margin:34px 0 8px}li{display:grid;grid-template-columns:120px 1fr 44px;gap:12px;align-items:center;padding:7px 0;list-style:none}ul{padding:0}i{display:block;height:10px;border-radius:5px;background:#e6c07b;min-width:3px}i.z{background:#33353c}li b{text-align:end}p,small{color:#c4bfb3}.new{color:#8fd6a0;font-weight:600;min-height:29px}small{display:block;margin-top:24px;font-size:14px}.hr{height:1px;background:#23252b;margin:36px 0}</style></head>
+<body><main>
+<h1>إحصائيات Android Home</h1>
+
+<p class="sub" style="margin-top:22px">أجهزة تعمل الآن</p>
+<div class="n" id="now">…</div>
+<div class="cards">
+  <div class="card"><div class="big" id="day">…</div><span>نشطة خلال 24 ساعة</span></div>
+  <div class="card"><div class="big" id="tot">…</div><span>إجمالي الأجهزة المثبَّتة</span></div>
+</div>
+<h2>حسب النسخة</h2><ul id="ver"><li><span>…</span></li></ul>
+<p id="as" style="font-size:14px"></p>
+
+<div class="hr"></div>
+
+<h1>التحميلات</h1>
+<div class="n" id="t">…</div><p class="sub" id="s">جارٍ التحديث</p><p class="new" id="w" role="status"></p>
+<h2>آخر 14 يومًا</h2><ul id="l"></ul>
+<small>الأجهزة النشطة تُحسب بنبضة مجهولة من البرنامج (رقم عشوائي + رقم النسخة فقط، بلا أي بيانات شخصية). التحميلات تُحسب عند الضغط على زر التنزيل في الموقع، مرة لكل زيارة، منذ 31 ديسمبر 2026، ولا تشمل التحديثات من داخل البرنامج. تتحدّث الصفحة تلقائيًا كل دقيقة.</small>
+</main>
 <script>
-const B='https://abacus.jasoncameron.dev/get/abdoshepl-apps.github.io/',$=i=>document.getElementById(i);
+const $=i=>document.getElementById(i);
+// ---- active devices (Cloudflare Worker) ----
+const W='https://android-home.wbj-hail.workers.dev/stats';
+async function devices(){
+ try{const s=await fetch(W,{cache:'no-store'}).then(r=>r.json());
+  $('now').textContent=s.now;$('day').textContent=s.day;$('tot').textContent=s.total;
+  const v=s.byVersion||{},keys=Object.keys(v).sort((a,b)=>v[b]-v[a]),m=Math.max(1,...keys.map(k=>v[k]));
+  $('ver').innerHTML=keys.length?keys.map(k=>`<li><span>الإصدار ${k}</span><i class="${v[k]?'':'z'}" style="width:${v[k]/m*100}%"></i><b>${v[k]}</b></li>`).join(''):'<li><span class="sub">لا توجد أجهزة بعد</span></li>';
+  $('as').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'});
+ }catch(e){$('as').textContent='تعذّر جلب أرقام الأجهزة الآن. ستُعاد المحاولة.'}
+}
+// ---- downloads (abacus) ----
+const B='https://abacus.jasoncameron.dev/get/abdoshepl-apps.github.io/';
 const get=k=>fetch(B+k,{cache:'no-store'}).then(r=>r.ok?r.json().then(j=>+j.value||0):r.status===404?0:Promise.reject());
 let last=null;try{last=JSON.parse(localStorage.getItem('dl-last'))}catch(e){}
 const START=Date.UTC(2026,11,31);
-async function go(){
+async function downloads(){
  const now=Date.now()+108e5,days=[];for(let i=0;i<14;i++){const t=now-i*864e5;if(t>=START)days.push(new Date(t).toISOString().slice(0,10))}
  try{const [t,...c]=await Promise.all([get('downloads'),...days.map(d=>get('d-'+d))]);
   $('t').textContent=t;$('s').textContent='اليوم: '+c[0]+' · آخر تحديث '+new Date().toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'});
   if(last!==null&&t>last)$('w').textContent='تحميلات جديدة منذ آخر زيارة: '+(t-last);
   try{localStorage.setItem('dl-last',t)}catch(e){}
   const m=Math.max(1,...c);$('l').innerHTML=days.map((d,i)=>`<li><span>${new Date(d+'T00:00Z').toLocaleDateString('ar-EG',{timeZone:'UTC',day:'numeric',month:'long'})}</span><i class="${c[i]?'':'z'}" style="width:${c[i]/m*100}%"></i><b>${c[i]}</b></li>`).join('');
- }catch(e){$('s').textContent='تعذّر جلب العدد الآن. ستُعاد المحاولة بعد دقيقة.'}
+ }catch(e){$('s').textContent='تعذّر جلب عدد التحميلات الآن. ستُعاد المحاولة بعد دقيقة.'}
 }
+function go(){devices();downloads()}
 go();setInterval(go,6e4);
 </script></body></html>
