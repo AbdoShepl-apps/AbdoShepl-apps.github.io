@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0e11"><title>تحميلات Android Home</title><link rel="icon" href="../logo.png">
+<style>*{box-sizing:border-box;margin:0}body{background:#0d0e11;color:#f6f3ec;font:18px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:32px 20px 56px}main{max-width:520px;margin:auto}h1{font-size:24px}.n{font-size:88px;line-height:1.15;font-weight:700;color:#e6c07b;margin-top:20px}.new{color:#8fd6a0;font-weight:600;min-height:29px}h2{font-size:19px;margin:32px 0 8px}li{display:grid;grid-template-columns:104px 1fr 40px;gap:12px;align-items:center;padding:7px 0;list-style:none}ul{padding:0}i{display:block;height:10px;border-radius:5px;background:#e6c07b;min-width:3px}i.z{background:#33353c}li b{text-align:end}p,small{color:#c4bfb3}small{display:block;margin-top:24px;font-size:15px}</style></head>
+<body><main><h1>تحميلات Android Home</h1><div class="n" id="t">…</div><p id="s">جارٍ التحديث</p><p class="new" id="w" role="status"></p><h2>آخر 14 يومًا</h2><ul id="l"></ul>
+<small>يُحسب كل ضغط على زر التنزيل في الموقع، مرة واحدة لكل زيارة، ابتداءً من 31 ديسمبر 2026. لا يشمل التحديثات من داخل البرنامج ولا التنزيل من صفحة GitHub مباشرة. تتحدّث الصفحة تلقائيًا كل دقيقة.</small></main>
+<script>
+const B='https://abacus.jasoncameron.dev/get/abdoshepl-apps.github.io/',$=i=>document.getElementById(i);
+const get=k=>fetch(B+k,{cache:'no-store'}).then(r=>r.ok?r.json().then(j=>+j.value||0):r.status===404?0:Promise.reject());
+let last=null;try{last=JSON.parse(localStorage.getItem('dl-last'))}catch(e){}
+const START=Date.UTC(2026,11,31);
+async function go(){
+ const now=Date.now()+108e5,days=[];for(let i=0;i<14;i++){const t=now-i*864e5;if(t>=START)days.push(new Date(t).toISOString().slice(0,10))}
+ try{const [t,...c]=await Promise.all([get('downloads'),...days.map(d=>get('d-'+d))]);
+  $('t').textContent=t;$('s').textContent='اليوم: '+c[0]+' · آخر تحديث '+new Date().toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'});
+  if(last!==null&&t>last)$('w').textContent='تحميلات جديدة منذ آخر زيارة: '+(t-last);
+  try{localStorage.setItem('dl-last',t)}catch(e){}
+  const m=Math.max(1,...c);$('l').innerHTML=days.map((d,i)=>`<li><span>${new Date(d+'T00:00Z').toLocaleDateString('ar-EG',{timeZone:'UTC',day:'numeric',month:'long'})}</span><i class="${c[i]?'':'z'}" style="width:${c[i]/m*100}%"></i><b>${c[i]}</b></li>`).join('');
+ }catch(e){$('s').textContent='تعذّر جلب العدد الآن. ستُعاد المحاولة بعد دقيقة.'}
+}
+go();setInterval(go,6e4);
+</script></body></html>
